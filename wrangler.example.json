@@ -1,0 +1,40 @@
+{
+  "name": "adank-example",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.html"
+      ],
+      "fallthrough": false
+    }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "example-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "MEDIA",
+      "id": "00000000000000000000000000000000"
+    }
+  ],
+  "vars": {
+    "FIREBASE_PROJECT_ID": "",
+    "FIREBASE_WEB_API_KEY": "",
+    "ADANK_OWNER_UID": ""
+  }
+}

@@ -1,0 +1,94 @@
+import assert from 'node:assert/strict';
+import {call,mem,decode} from './local.mjs';
+import {readFileSync} from 'node:fs';
+const pub='/api/ratings',studio='/studio/api/ratings',headers={'content-type':'application/json'};
+const api=async(path,x,admin=false,status=200)=>{
+ const res=await call(path,admin,x,headers);
+ const out=await res.json();assert.equal(res.status,status,path+' '+JSON.stringify(out));return out
+};
+const admin=(x,code=200)=>api(studio,x,true,code);
+const mode=enabled=>admin({action:'toggle',enabled});
+const key=crypto.randomUUID();
+const own={key,action:'mine'};
+const send={action:'save',stars:4,key,revision:'',note:'A trip on the evening train',author:'Guest'};
+const feed=()=>api(pub+'?reviews=1');
+const example={instagram:'adank_143',showWhatsApp:true,whatsapp:'12025550174',showEmail:true,email:'sample@example.test',form:true};
+const p=await api('/studio/api/settings',{contact:example},true);
+const baseline=JSON.stringify({...p.contact,youtube:undefined});
+const contact=async()=>JSON.stringify((await decode(await call('/'))).settings.contact);
+assert.equal(await contact(),baseline);
+assert.equal((await api(pub)).enabled,false);
+await api(studio,undefined,false,403);
+await api(studio,{action:'toggle',enabled:true},false,403);
+assert.equal((await admin()).ready,false);
+await api(pub,send,false,403);
+assert.equal((await call(studio,true,{action:'toggle',enabled:true},{...headers,Origin:'https://other.example'})).status,403);
+await mode(true);await mode(true);
+assert.equal((await api(pub)).average,null);
+for(const bad of [0,6,'5',4.3,null])await api(pub,{...send,stars:bad},false,400);
+await api(pub,{...send,note:'x'.repeat(501)},false,400);
+await api(pub,{...send,website:'spam'},false,400);
+await api(pub,{...send,key:'123'},false,400);
+assert.equal((await api(pub,send)).state,'pending');
+const mine=(await api(pub,own)).mine;
+assert.equal(mine.stars,4);
+assert.equal((await feed()).reviews.length,0);
+assert.equal((await api(pub+'?reviews=1&filter=pending')).reviews.length,0);
+assert.equal((await api(pub,{...own,key:crypto.randomUUID()})).mine,null);
+await api(pub,send,false,409);
+const one=(await admin()).reviews[0];
+const approve={action:'publish',id:one.id,revision:one.revision};
+await api(studio,approve,false,403);
+await admin(approve);
+const visible=(await feed()).reviews[0];
+assert.equal(visible.note,send.note);assert.ok(!visible.browser&&!visible.revision);
+await admin(approve,409);
+const v=(await api(pub,own)).mine;
+const edited={...send,stars:5,revision:v.revision,note:'Another day'};
+const revised=await api(pub,edited);
+assert.equal(revised.count,1);assert.equal(revised.average,5);
+assert.equal((await feed()).reviews.length,0);
+await admin({...approve,revision:v.revision},409);
+const two=(await admin()).reviews[0];
+await admin({...approve,action:'decline',revision:two.revision});
+assert.equal((await feed()).reviews.length,0);
+assert.equal((await admin()).pending,0);
+const noText={...send,stars:2,key:crypto.randomUUID(),author:'Hidden',note:''};
+assert.equal((await api(pub,noText)).state,'empty');
+assert.equal((await api(pub)).average,3.5);
+assert.equal((await api(pub,{...own,key:noText.key})).mine.author,'');
+const all=await api(studio+'?filter=all',undefined,true);
+assert.equal(all.reviews.length,2);
+const remove=all.reviews[0];
+await admin({action:'remove',id:remove.id,revision:remove.revision});
+assert.equal((await api(pub)).count,1);
+assert.equal((await api(pub)).average,5);
+await mode(false);
+assert.deepEqual(await feed(),{enabled:false});
+await api(pub,noText,false,403);
+await mode(true);
+assert.equal((await api(pub)).count,1);
+assert.equal(await contact(),baseline);
+const saved=await api('/studio/api/settings',{...p,maintenance:true},true);
+assert.equal((await feed()).enabled,false);await api(pub,noText,false,403);
+await api('/studio/api/settings',{...saved,maintenance:false},true);
+assert.equal(await contact(),baseline);
+for(let i=0;i<12;i++){
+ mem.exec("DELETE FROM limits WHERE id LIKE 'rating:%'");
+ await api(pub,{...send,key:crypto.randomUUID(),note:'Review '+i});
+ const fresh=(await admin()).reviews[0];
+ await admin({action:'publish',id:fresh.id,revision:fresh.revision})
+}
+const page=await feed();assert.equal(page.reviews.length,10);
+assert.equal((await api(pub+'?reviews=1&before='+page.next)).reviews.length,2);
+mem.exec("DELETE FROM limits WHERE id LIKE 'rating:%'");
+for(let i=0;i<8;i++)await api(pub,{...noText,key:crypto.randomUUID()});
+await api(pub,{...noText,key:crypto.randomUUID()},false,429);
+assert.equal(await contact(),baseline);
+assert.equal((await call('/api/contact',false,{name:'Test',email:'sample@example.test',message:'A new enquiry'})).status,200);
+assert.equal((await api('/studio/api/messages',undefined,true)).inbox.length,1);
+for(const f of ['portfolio/studio.html','public/adank/ratings.js']){
+ const s=readFileSync(f,'utf8');
+ new Function(f.endsWith('.html')?s.split('<script>').at(-1).split('</script>')[0]:s)
+}
+console.log('PASS  Ratings, owner toggle, moderation, privacy, repeat votes, real averages, paging, local limits and contact preservation. No live writes.');

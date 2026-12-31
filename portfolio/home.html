@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080a13">
+<title>ADANK — Photography &amp; Cinematography</title>
+<meta name="description" content="Photographs and short films by Aditya Raj and Ankush Raj.">
+<link rel="icon" href="/adank/profile.webp">
+<meta name="color-scheme" content="dark"><link rel="stylesheet" href="/adank/photo.css"><link rel="stylesheet" href="/adank/ratings.css"><!--meta--></head><body>
+<div class="light-leaks" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><div class="scroll-meter" id="scrollMeter" aria-hidden="true"></div>
+<header class="nav" id="top">
+ <div class="container nav-inner">
+  <a href="#home" class="brand" aria-label="ADANK home">ADANK</a>
+  <button id="menuToggle" class="glass" type="button" aria-controls="navLinks" aria-expanded="false"><svg viewBox="0 0 22 22" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="M2 5h18"/><path d="M2 11h18"/><path d="M2 17h18"/></svg>Menu</button>
+  <nav class="nav-links" id="navLinks" aria-label="Portfolio">
+   <a href="#gallery">Photography</a>
+   <a href="#about">About</a>
+   <button type="button" data-collections aria-haspopup="dialog" aria-controls="albums">Collections</button>
+   <a href="#cinematic">Cinematic Gallery</a>
+   <a href="#films">Cinematography</a>
+   <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right"><a class="insta-handle" href="https://www.instagram.com/adank_143/" target="_blank" rel="noopener noreferrer" aria-label="@adank_143 on Instagram (opens in a new tab)" title="@adank_143 on Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.35"/><circle cx="17.78" cy="6.23" r="1.22" fill="currentColor" stroke="none"/></svg><span>@adank_143</span></a><button id="profile" class="dp" aria-label="ADANK profile menu" aria-expanded="false" aria-controls="profileMenu"><img src="/adank/profile.webp" width="44" height="44" alt="ADANK"></button></div>
+  <div id="profileMenu" class="glass" hidden><strong>ADANK</strong><span>Aditya Raj &amp; Ankush Raj</span><a href="#manage" id="manage" aria-haspopup="dialog" hidden>Manage portfolio</a><button id="ownerLogout" hidden>Sign out</button><button id="saved">Favourites <span id="savedCount"></span></button><button id="logoView">View profile picture</button><a href="https://www.instagram.com/adank_143/" target="_blank" rel="noopener noreferrer">Instagram · @adank_143</a></div>
+ </div>
+</header>
+<main>
+ <section class="hero" id="home" aria-label="ADANK introduction">
+  <div class="hero-slides" id="heroSlides" aria-hidden="true"></div><div class="hero-shade"></div>
+  <div class="container hero-content"><p class="byline glass">Aditya Raj &amp; Ankush Raj</p><h1 class="hero-title">ADANK</h1><p class="hero-tagline">Visual Storytelling &amp; Cinematic Photography</p><a class="button" href="#gallery">View Gallery</a></div>
+  <div class="slide-progress" id="slideProgress" aria-label="Slideshow"><button class="icon" id="pause" aria-label="Pause slideshow"></button></div><div class="letterbox top"></div><div class="letterbox bottom"></div>
+ </section>
+ <section id="about" class="section about-wrap" aria-labelledby="aboutTitle">
+  <div class="container about-grid">
+   <button type="button" class="founders" id="portrait" aria-haspopup="dialog" aria-controls="viewer" aria-label="Open the ADANK camera logo">
+    <img src="/adank/profile.webp" width="1024" height="1024" decoding="async" alt="ADANK camera logo">
+    <span class="glass expand-portrait" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></span>
+   </button>
+   <div class="about-copy">
+    <h2 class="section-title" id="aboutTitle">About ADANK</h2>
+    <p class="lead">Aditya Raj &amp; Ankush Raj</p>
+    <div id="ourStory"><p>We sign our work <strong>ADANK</strong> — <strong>AD</strong> from Aditya and <strong>ANK</strong> from Ankush.</p><p>In one of our photographs, a tree stands on the far bank at sunset. You can see its reflection, but you can’t see it move with the water. That’s why we make films, too.</p></div>
+    <p id="storyQuote">Two lenses. One story.</p>
+    <div id="cameras"><span>Our cameras</span><p>OnePlus Nord 3 &amp; Redmi Note 13 5G</p></div>
+    <a class="button button-outline about-social" href="https://www.instagram.com/adank_143/" target="_blank" rel="noopener noreferrer" aria-label="Instagram · @adank_143 (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.6"/><circle cx="12" cy="12" r="4.35"/><circle cx="17.78" cy="6.23" r="1.22" fill="currentColor" stroke="none"/></svg><span>Instagram · @adank_143</span></a>
+   </div>
+  </div>
+ </section>
+ <section id="gallery" class="section gallery-section">
+  <div class="container">
+   <div class="gallery-head"><div><h2 class="section-title" id="galleryTitle">Photography</h2><div class="section-intro" id="photoCount" aria-live="polite"></div></div>
+   <div class="tools">
+    <button data-collections class="glass choose">Collections</button>
+    <button id="shareCollection" class="glass choose" hidden>Share collection</button><button id="showAll" hidden>All photos</button>
+    <div class="search glass"><span data-icon="search"></span><input id="search" type="search" placeholder="Search photos" aria-label="Search photos by name, subject or ID"></div>
+    <label class="sort glass"><select id="sort" aria-label="Photo order"><option value="curated">Featured</option><option value="title">Title A–Z</option><option value="number">Photo ID</option></select></label><div class="view-switch glass"><button id="masonry" class="icon" aria-label="Masonry view" aria-pressed="true" data-icon="masonry"></button><button id="grid" class="icon" aria-label="Grid view" aria-pressed="false" data-icon="grid"></button></div>
+   </div></div>
+   <p id="albumStory" class="section-intro" hidden></p>
+   <div class="photo-wall" id="wall"></div><p hidden id="empty">No matching photos. Try another title or collection.</p>
+   <div class="more"><button class="button button-outline" type="button" id="loadPhotos" aria-controls="wall">More photos<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+  </div>
+  <div class="filmstrip" aria-label="From the archive"><div class="filmstrip-track" id="filmstripTrack"></div></div>
+ </section>
+ <section class="section story container" id="cinematic">
+  <h2 class="section-title">Cinematic Gallery</h2>
+  <div class="feature">
+   <button class="feature-frame" id="featureFrame" aria-label="View cinematic still"><img id="featureImg" alt="" loading="lazy"></button>
+   <div class="feature-text"><span id="featureCategory"></span><h3 id="featureTitle"></h3><p id="featureCopy"></p>
+   <div class="inline-controls"><button id="storyPrev" class="glass icon" data-icon="prev" aria-label="Previous still"></button><span id="storyCounter"></span><button id="storyNext" class="glass icon" data-icon="next" aria-label="Next still"></button></div></div>
+  </div>
+ </section>
+ <section class="section container" id="films">
+  <div class="gallery-head"><div><h2 class="section-title">Cinematography</h2><div class="section-intro" id="filmCount" aria-live="polite"></div></div>
+  <div class="tools"><button class="choose glass" id="filmGroups">Browse by subject</button></div></div>
+  <p id="filmStory" class="section-intro" hidden></p><button id="shareFilms" class="button button-outline" hidden>Share collection</button><div class="vfilters" id="vfilters"></div><div id="movieWall"></div>
+  <div class="more"><button class="button button-outline" id="loadVideos">More videos</button></div>
+ </section>
+ <section class="image-band"><div class="band-image" id="bandImage"></div><div class="band-copy"><p>Every frame is a held breath.</p><span><a href="https://www.instagram.com/adank_143/" target="_blank" rel="noopener noreferrer" aria-label="@adank_143 on Instagram">@adank_143</a></span></div></section>
+ <section id="rate" class="container glass" hidden aria-labelledby="rateTitle">
+  <h2 id="rateTitle">Rate our work</h2>
+  <div id="chooseScore" class="rank" role="group" aria-label="Choose a rating"></div>
+  <button type="button" id="showRatings" aria-haspopup="dialog"><span id="average"></span><span>View reviews ›</span></button>
+ </section>
+ <dialog id="rateBox" class="rating-sheet" aria-labelledby="rateHeading">
+  <div class="dialog-top"><h2 id="rateHeading">Rate our work</h2><button class="icon glass" data-icon="close" aria-label="Close" data-close></button></div>
+  <form id="ratingForm">
+   <div id="scoreButtons" class="rank" role="group" aria-label="Your rating"></div>
+   <span id="scoreLabel" aria-live="polite"></span>
+   <details id="extraReview"><summary>Add a review (optional)</summary>
+    <label>Display name (optional)<input id="reviewAuthor" autocomplete="off" maxlength="50" placeholder="Anonymous"></label>
+    <label>Your review<textarea maxlength="500" id="reviewNote" rows="3" placeholder="Which moment stayed with you?"></textarea></label>
+    <p>Approved reviews are public. Leave out phone numbers and email addresses.</p>
+   </details>
+   <input hidden name="website" id="reviewTrap" autocomplete="off" tabindex="-1">
+   <p id="reviewHelp">Stars count right away. Written reviews appear after approval.</p>
+   <button class="button" id="saveRating" type="submit">Submit rating</button>
+   <div role="status" id="rateResult"></div>
+  </form>
+ </dialog>
+ <dialog id="allRatings" class="rating-sheet" aria-labelledby="reviewsTitle">
+  <div class="dialog-top"><h2 id="reviewsTitle">Reviews</h2><button class="icon glass" data-icon="close" aria-label="Close" data-close></button></div>
+  <div id="reviewBody"><p id="reviewsSummary"></p><div id="publicNotes"></div><p role="status" id="reviewsState"></p><button id="nextReviews" class="button button-outline" hidden>More reviews</button></div>
+ </dialog>
+ <section id="contact" class="section container" aria-labelledby="contactHeading">
+  <div><h2 id="contactHeading">Get in touch</h2><p id="contactNote">Have a frame in mind? Include its photo or film ID when you write to us.</p></div>
+  <div class="contact-actions"><a href="https://www.instagram.com/adank_143/" target="_blank" rel="noopener noreferrer" class="button button-outline">Instagram · @adank_143</a><button class="button" id="write" hidden>Send a message</button></div>
+ </section>
+</main>
+<footer class="footer"><div class="container footer-inner"><span>© ADANK · Aditya Raj &amp; Ankush Raj</span><a href="#home">Back to top</a></div></footer>
+<dialog id="albums" aria-labelledby="albumTitle"><div class="dialog-top"><h2 id="albumTitle">Collections</h2><button class="icon glass" data-icon="close" aria-label="Close" data-close></button></div><div id="albumList"></div></dialog>
+<dialog id="viewer" aria-label="Media viewer">
+ <div class="vtop"><div id="vposition"></div><div class="actions"><button id="vrotate" class="icon glass" aria-label="Rotate video" data-icon="rotate"></button><button id="vplay" class="icon glass" data-icon="play" aria-label="Start photo slideshow" hidden></button><button id="vzoom" class="icon glass" aria-label="Zoom photo" data-icon="zoom"></button><button id="share" class="icon glass" aria-label="Share this work"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M5 11H3.5v10h17V11H19"/></svg></button><button id="vlike" class="icon glass" aria-label="Save to favourites" data-icon="like" aria-pressed="false"></button><button id="vfull" class="icon glass" aria-label="Toggle fullscreen" data-icon="full"></button><button data-close aria-label="Close viewer" class="icon glass" data-icon="close"></button></div></div>
+ <div class="stage" id="stage"><div id="screen"></div>
+ <button id="vprev" class="icon glass move" data-icon="prev" aria-label="Previous"></button><button id="vnext" class="icon glass move" data-icon="next" aria-label="Next"></button></div>
+ <div class="video-tools" id="player" hidden><button id="play" class="icon" data-icon="play" aria-label="Play"></button><input id="scrub" type="range" min="0" max="1" step=".05" aria-label="Seek"><span id="time"></span><button id="mute" class="icon" data-icon="mute" aria-label="Unmute"></button></div>
+ <div class="vbottom"><h2 id="vtitle"></h2><div id="vmeta"></div><div id="vdesc" hidden></div><a class="glass" id="download" hidden download>Download</a><span id="vnotice" role="status"></span></div>
+</dialog>
+
+<dialog id="message" aria-labelledby="contactTitle"><div class="dialog-top"><h2 id="contactTitle">Get in touch</h2><button class="icon glass" data-icon="close" aria-label="Close message" data-close></button></div>
+<form id="mail">
+<label>Name<input name="name" required autocomplete="name" maxlength="80"></label>
+<label>Email<input name="email" required type="email" maxlength="180" autocomplete="email"></label>
+<label>Enquiry<select name="topic"><option>Collaboration</option><option>General enquiry</option><option>Photograph or film</option></select></label>
+<label>Project date (optional)<input type="date" name="date"></label><label>Location (optional)<input name="location" maxlength="100"></label><label>Message<textarea name="message" required minlength="5" rows="4" maxlength="2000"></textarea></label>
+<label hidden>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+<button class="button">Send message</button><p role="status" id="result"></p></form></dialog>
+<script>window.ADANK=__CATALOGUE__;</script><script src="/adank/portfolio.js"></script><script src="/adank/glass.js"></script><script src="/adank/owner.js"></script><script src="/adank/ratings.js"></script></body></html>
